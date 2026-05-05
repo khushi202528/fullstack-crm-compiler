@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PulseCRM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <section id="authSection" class="auth-shell">
+            <div class="auth-brand">
+                <p class="eyebrow">PulseCRM</p>
+                <h1>Turn messy leads into a clean sales pipeline.</h1>
+                <p class="hero-copy">Login, track customers, spot VIPs, and keep every contact organized in one bright little command center.</p>
+                <div class="hero-metrics">
+                    <span>Fast CRUD</span>
+                    <span>JWT Auth</span>
+                    <span>MongoDB</span>
+                </div>
+                <a class="nav-button hero-link" href="compiler.html">Open Requirement Compiler</a>
+            </div>
+
+            <form id="authForm" class="panel auth-panel">
+                <h2 id="authTitle">Create account</h2>
+                <p class="helper-text">Your customers stay private to your login.</p>
+
+                <div id="nameGroup" class="form-group">
+                    <label for="authName">Name</label>
+                    <input type="text" id="authName" placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label for="authEmail">Email</label>
+                    <input type="email" id="authEmail" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="authPassword">Password</label>
+                    <input
+                        type="password"
+                        id="authPassword"
+                        placeholder="Min 12 chars, A-z, 0-9, symbol"
+                        required
+                        minlength="12"
+                    >
+                    <small class="field-hint">Use uppercase, lowercase, number, and special character.</small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="authSubmitButton">Register</button>
+                    <button type="button" id="toggleAuthButton" class="ghost-button">Already have an account?</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="crmSection" class="hidden">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">PulseCRM</p>
+                    <h1>Sales cockpit</h1>
+                    <p id="userInfo" class="helper-text"></p>
+                </div>
+                <div class="topbar-actions">
+                    <a class="nav-button" href="compiler.html">Compiler</a>
+                    <button type="button" id="logoutButton" class="secondary-button">Logout</button>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <span>Total contacts</span>
+                    <strong id="totalStat">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span>VIP accounts</span>
+                    <strong id="vipStat">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span>Pipeline value</span>
+                    <strong id="valueStat">INR 0</strong>
+                </article>
+            </section>
+
+            <section class="workspace">
+                <form id="customerForm" class="panel customer-form">
+                    <div class="section-title">
+                        <h2 id="formTitle">Add customer</h2>
+                        <p>Capture the useful stuff, not just a name.</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" placeholder="Aarav Sharma" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="company">Company</label>
+                            <input type="text" id="company" name="company" placeholder="Acme Studio">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="aarav@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="9876543210" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="status">Status</label>
+                            <select id="status" name="status">
+                                <option value="lead">Lead</option>
+                                <option value="customer">Customer</option>
+                                <option value="vip">VIP</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="value">Deal Value</label>
+                            <input type="number" id="value" name="value" placeholder="50000" min="0">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" name="notes" rows="3" placeholder="Follow-up, preferences, deal context..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submitButton">Add Customer</button>
+                        <button type="button" id="cancelEditButton" class="secondary-button hidden">Cancel Edit</button>
+                    </div>
+                </form>
+
+                <section class="panel table-panel">
+                    <div class="dashboard-header">
+                        <div>
+                            <h2>Customer dashboard</h2>
+                            <p id="customerCount" class="customer-count">Total customers: 0</p>
+                        </div>
+
+                        <div class="toolbar">
+                            <div class="search-box">
+                                <label for="searchInput">Search</label>
+                                <input type="search" id="searchInput" placeholder="Name, email, company, phone">
+                            </div>
+
+                            <div class="search-box status-filter">
+                                <label for="statusFilter">Filter</label>
+                                <select id="statusFilter">
+                                    <option value="all">All</option>
+                                    <option value="lead">Leads</option>
+                                    <option value="customer">Customers</option>
+                                    <option value="vip">VIP</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Contact</th>
+                                    <th>Status</th>
+                                    <th>Value</th>
+                                    <th>Notes</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customerTableBody">
+                                <tr>
+                                    <td colspan="6" class="empty-state">No customers added yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

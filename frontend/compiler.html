@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PulseCRM Requirement Compiler</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app compiler-app">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">PulseCRM Compiler</p>
+                <h1>Prompt to executable system config</h1>
+                <p class="helper-text">Enter a product requirement and generate deterministic UI, API, DB, auth, business logic, validation, and execution simulation JSON.</p>
+            </div>
+            <a class="nav-button" href="index.html">CRM App</a>
+        </header>
+
+        <section class="compiler-grid">
+            <form id="compilerForm" class="panel compiler-panel">
+                <div class="section-title">
+                    <h2>Requirement input</h2>
+                    <p>Try a messy real-world product prompt.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="requirementInput">Prompt</label>
+                    <textarea id="requirementInput" rows="8" required>Build a CRM with login, contacts, dashboard, role-based access, and premium plans</textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="compileButton">Compile</button>
+                    <button type="button" id="exampleButton" class="secondary-button">Use Example</button>
+                    <button type="button" id="evaluateButton" class="ghost-button">Run Evaluation</button>
+                </div>
+
+                <div id="metricsPanel" class="metrics-panel hidden">
+                    <article>
+                        <span>Status</span>
+                        <strong id="statusMetric">-</strong>
+                    </article>
+                    <article>
+                        <span>Executable</span>
+                        <strong id="executableMetric">-</strong>
+                    </article>
+                    <article>
+                        <span>Success Rate</span>
+                        <strong id="successMetric">-</strong>
+                    </article>
+                </div>
+            </form>
+
+            <section class="panel output-panel">
+                <div class="dashboard-header">
+                    <div>
+                        <h2>Generated JSON output</h2>
+                        <p id="outputHint" class="customer-count">Click Compile to generate structured config.</p>
+                    </div>
+                    <button type="button" id="copyButton" class="secondary-button">Copy JSON</button>
+                </div>
+                <pre id="jsonOutput" class="json-output">{}</pre>
+            </section>
+        </section>
+    </main>
+
+    <script src="compiler.js"></script>
+</body>
+</html>
