@@ -4,6 +4,10 @@ PulseCRM is a full-stack Customer Relationship Management app built with a plain
 
 It includes authentication, protected customer records, a polished dashboard, customer CRUD, search, filters, duplicate checks, and stronger real-world password rules.
 
+## Live Demo
+https://fullstack-crm-compiler.onrender.com/compiler.html
+
+
 ## Core Features
 
 - Register and login with JWT authentication
